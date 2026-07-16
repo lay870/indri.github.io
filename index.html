@@ -7,7 +7,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts - Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -76,11 +76,8 @@
                     <a href="#kontak" class="text-sm font-semibold text-slate-600 hover:text-primary-600 transition-colors">Kontak</a>
                 </div>
 
-                <!-- CTA & WA Quick Config Button -->
+                <!-- CTA Button -->
                 <div class="hidden md:flex items-center gap-3">
-                    <button onclick="toggleConfigModal()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2 px-3 rounded-lg transition-colors flex items-center gap-1.5">
-                        <i class="fa-solid fa-gear"></i> Set No. WA
-                    </button>
                     <a href="#katalog" class="bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold py-2.5 px-5 rounded-xl transition-all shadow-md shadow-primary-600/20 hover:shadow-primary-600/35 hover:-translate-y-0.5">
                         Cari Mobil <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
                     </a>
@@ -88,9 +85,6 @@
 
                 <!-- Mobile Menu Button -->
                 <div class="md:hidden flex items-center gap-2">
-                    <button onclick="toggleConfigModal()" class="p-2 bg-slate-100 rounded-lg text-slate-600 hover:bg-slate-200">
-                        <i class="fa-solid fa-gear text-sm"></i>
-                    </button>
                     <button onclick="toggleMobileMenu()" id="menu-btn" class="p-2 text-slate-600 hover:text-primary-600 hover:bg-slate-50 rounded-lg transition-colors">
                         <i class="fa-solid fa-bars text-xl"></i>
                     </button>
@@ -134,7 +128,7 @@
                 <!-- Left Text Column -->
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 py-1.5 px-3 rounded-full text-xs font-semibold tracking-wide text-primary-300">
-                        <i class="fa-solid fa-certificate"></i> Dealer Terpercaya Sejak 2018
+                        <i class="fa-solid fa-certificate"></i> diler Terpercaya Sejak 2018
                     </div>
                     <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
                         Temukan Mobil Impian Anda dengan <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-sky-300">Kondisi Terbaik</span>
@@ -163,9 +157,9 @@
                         <a href="#katalog" class="bg-primary-600 hover:bg-primary-500 text-white font-bold py-4 px-8 rounded-xl text-center shadow-lg shadow-primary-500/30 hover:shadow-primary-500/50 hover:-translate-y-0.5 transition-all">
                             Lihat Katalog Ready
                         </a>
-                        <a href="#kontak" class="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold py-4 px-8 rounded-xl text-center backdrop-blur-sm transition-all hover:border-white/40">
-                            Konsultasi Gratis <i class="fa-brands fa-whatsapp ml-1.5 text-success"></i>
-                        </a>
+                        <button onclick="redirectToWhatsApp('Halo AutoPrima, saya ingin konsultasi gratis mengenai unit mobil bekas.')" class="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold py-4 px-8 rounded-xl text-center backdrop-blur-sm transition-all hover:border-white/40 flex items-center justify-center gap-2">
+                            Konsultasi Gratis <i class="fa-brands fa-whatsapp text-success text-lg"></i>
+                        </button>
                     </div>
                 </div>
 
@@ -304,9 +298,9 @@
                 </div>
             </div>
 
-            <!-- CAR CARDS CONTAINER (RENDERED VIA JAVASCRIPT) -->
+            <!-- CAR CARDS CONTAINER -->
             <div id="cars-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Javascript will load the cars cards here dynamically -->
+                <!-- Diisi otomatis oleh Javascript -->
             </div>
 
             <!-- No Car Found State -->
@@ -438,7 +432,7 @@
                             <div>
                                 <h4 class="font-bold text-sm text-slate-200">Hubungi Langsung</h4>
                                 <p class="text-xs text-slate-400 mt-1">Surel: info@autoprimamobil.com</p>
-                                <p id="contact-wa-display" class="text-xs text-primary-400 font-semibold mt-1">WA: +62 812-3456-7890</p>
+                                <p class="text-xs text-primary-400 font-semibold mt-1">WA: +62 813-7774-987</p>
                             </div>
                         </div>
                     </div>
@@ -506,7 +500,7 @@
                         <span class="text-lg font-extrabold tracking-tight text-white">Auto<span class="text-primary-600">Prima</span></span>
                     </div>
                     <p class="text-xs leading-relaxed text-slate-400">
-                        Platform diler mobil bekas terpercaya yang fokus pada kualitas unit prima serta kecepatan kemudahan layanan jual, beli, dan tukar tambah secara syariah dan konvensional.
+                        Platform diler mobil bekas terpercaya yang fokus pada kualitas unit prima serta kecepatan kemudahan layanan jual, beli, dan tukar tambah.
                     </p>
                 </div>
 
@@ -532,20 +526,21 @@
                     </ul>
                 </div>
 
-                <!-- Col 4: WA Setting Quick Box -->
+                <!-- Col 4: Hubungi Kami -->
                 <div>
-                    <h4 class="font-bold text-white text-sm tracking-wider uppercase mb-4">Pengaturan Web</h4>
-                    <p class="text-xs mb-3 text-slate-400">Set nomor WA Anda langsung di form ini untuk merutekan seluruh klik tombol WA di web ini ke WA pribadi Anda!</p>
-                    <div class="flex gap-2">
-                        <input type="text" id="quick-wa-input" placeholder="6281234567890" class="bg-slate-900 border border-slate-800 text-white rounded-lg text-xs px-3 py-2 w-full focus:outline-none focus:border-primary-500">
-                        <button onclick="saveQuickWA()" class="bg-primary-600 text-white hover:bg-primary-700 px-3 py-2 rounded-lg text-xs font-bold transition-all">Simpan</button>
+                    <h4 class="font-bold text-white text-sm tracking-wider uppercase mb-4">Hubungi Kami</h4>
+                    <p class="text-xs mb-3 text-slate-400">Jika Anda memiliki pertanyaan seputar unit mobil bekas kami, tim sales support kami siap melayani Anda kapan saja.</p>
+                    <div class="flex flex-col gap-2">
+                        <button onclick="redirectToWhatsApp('Halo AutoPrima, saya ingin menanyakan tentang unit mobil bekas yang dijual.')" class="bg-success text-white hover:bg-emerald-600 px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-md">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> Chat CS WhatsApp Resmi
+                        </button>
+                        <span class="text-[10px] text-slate-500 mt-1 block text-center">Layanan fast response setiap hari 08:30 - 19:00 WIB</span>
                     </div>
-                    <span class="text-[10px] text-slate-500 mt-1 block">*Gunakan kode negara (62) di depan, tanpa "+" atau spasi.</span>
                 </div>
             </div>
 
             <div class="border-t border-slate-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-xs text-slate-500">&copy; 2026 AutoPrima. Hak Cipta Dilindungi. Dibuat Untuk Platform Jual Beli Terpercaya.</p>
+                <p class="text-xs text-slate-500">&copy; 2026 AutoPrima. Hak Cipta Dilindungi.</p>
                 
                 <!-- Social media -->
                 <div class="flex gap-4">
@@ -655,48 +650,6 @@
         </div>
     </div>
 
-    <!-- GENERAL CONFIGURATION MODAL -->
-    <div id="config-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-            <!-- Background overlay -->
-            <div onclick="toggleConfigModal()" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm transition-opacity" aria-hidden="true"></div>
-
-            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
-
-            <!-- Modal Content box -->
-            <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-md sm:w-full">
-                <!-- Close Button -->
-                <button onclick="toggleConfigModal()" class="absolute top-4 right-4 z-10 bg-slate-100 hover:bg-slate-200 text-slate-700 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-
-                <div class="p-6 space-y-4">
-                    <div class="text-center">
-                        <div class="bg-primary-50 text-primary-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
-                            <i class="fa-solid fa-gear text-xl"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900">Atur Kontak WhatsApp Anda</h3>
-                        <p class="text-xs text-slate-500 mt-1">Ubah nomor WhatsApp tujuan di bawah ini agar semua tombol di website terarah ke chat akun WhatsApp milik Anda pribadi.</p>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Nomor WhatsApp Admin</label>
-                        <div class="relative">
-                            <i class="fa-brands fa-whatsapp absolute left-3.5 top-1/2 -translate-y-1/2 text-success text-lg"></i>
-                            <input type="text" id="config-wa-input" placeholder="6281234567890" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-600 text-sm transition-all">
-                        </div>
-                        <span class="text-[10px] text-slate-400 mt-1.5 block leading-relaxed">Format angka harus dimulai dengan kode negara tanpa simbol "+" atau angka "0" di depan. <br><strong>Contoh: 6281234567890</strong> (untuk 081234567890).</span>
-                    </div>
-
-                    <div class="pt-4 border-t border-slate-100 flex gap-3">
-                        <button onclick="toggleConfigModal()" class="w-1/2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-xs transition-colors">Tutup</button>
-                        <button onclick="saveWAConfiguration()" class="w-1/2 bg-primary-600 hover:bg-primary-700 text-white font-bold py-2.5 rounded-xl text-xs transition-all shadow-md">Simpan Perubahan</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- FLOATING INTERACTIVE WHATSAPP WIDGET -->
     <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3 pointer-events-none">
         
@@ -714,14 +667,19 @@
                     </span>
                 </div>
             </div>
-            <p class="text-xs text-slate-500 leading-relaxed mb-3">Halo! Ingin cari mobil jenis apa? Silakan ketik langsung disini untuk berkonsultasi via WA!</p>
+            <p class="text-xs text-slate-500 leading-relaxed mb-3">Halo! Ingin cari mobil bekas merek apa? Silakan ketik langsung di sini untuk berkonsultasi via WhatsApp!</p>
             
             <!-- Tiny input directly inside widget -->
             <div class="space-y-1.5">
-                <input type="text" id="wa-direct-msg" placeholder="Butuh info mobil apa?" class="w-full bg-slate-50 border border-slate-200 rounded-lg text-xs px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-success focus:border-transparent text-slate-800">
-                <button onclick="sendDirectWA()" class="w-full bg-success hover:bg-emerald-600 text-white font-bold text-[11px] py-1.5 rounded-lg transition-colors flex items-center justify-center gap-1 shadow-sm">
-                    <i class="fa-brands fa-whatsapp"></i> Chat Sekarang
-                </button>
+                <input type="text" id="wa-direct-msg" placeholder="Ketik jenis/merek mobil..." class="w-full bg-slate-50 border border-slate-200 rounded-lg text-xs px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-success focus:border-transparent text-slate-800">
+                <div class="grid grid-cols-2 gap-1.5">
+                    <button onclick="redirectToWhatsApp('Halo CS Indri, saya mau tanya unit mobil bekas siap pakai.')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[10px] py-1.5 rounded-lg transition-colors flex items-center justify-center gap-1">
+                        Tanya Langsung
+                    </button>
+                    <button onclick="sendDirectWA()" class="bg-success hover:bg-emerald-600 text-white font-bold text-[10px] py-1.5 rounded-lg transition-colors flex items-center justify-center gap-1 shadow-sm">
+                        <i class="fa-brands fa-whatsapp"></i> Chat Sekarang
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -738,8 +696,8 @@
 
     <!-- JAVASCRIPT SECTION -->
     <script>
-        // Default WhatsApp Number (Indonesia format: 62...)
-        let targetWhatsAppNumber = "6281234567890";
+        // Target WhatsApp Number (628137774987)
+        const targetWhatsAppNumber = "628137774987";
         
         // Static Car Database
         const carsData = [
@@ -829,34 +787,23 @@
             }
         ];
 
-        // Currently selected car object for detail modal
         let activeSelectedCar = null;
 
-        // Initialize App on Window Load
+        // Initialize App
         window.onload = function() {
-            // Load WA number from local storage if existing
-            const savedWA = localStorage.getItem('auto_prima_wa_num');
-            if (savedWA) {
-                targetWhatsAppNumber = savedWA;
-            }
-            
-            // Sync values in inputs
-            updateWAInputDisplays();
-            
-            // Render Initial Cars grid
             renderCarsList(carsData);
 
-            // Open chat bubble with nice animation delay
+            // Tampilkan chat bubble secara otomatis dalam waktu 2.5 detik pertama
             setTimeout(() => {
                 const bubble = document.getElementById('wa-chat-bubble');
                 if (bubble) {
                     bubble.classList.remove('scale-0');
                     bubble.classList.add('scale-100');
                 }
-            }, 3000);
+            }, 2500);
         };
 
-        // Render cars in grid DOM
+        // Render cars in grid
         function renderCarsList(cars) {
             const grid = document.getElementById('cars-grid');
             const noCarState = document.getElementById('no-car-state');
@@ -918,7 +865,7 @@
                         </div>
                     </div>
 
-                    <!-- Card Footer: Price & CTA -->
+                    <!-- Card Footer -->
                     <div class="px-5 pb-5 pt-2 border-t border-slate-50 flex items-center justify-between gap-3 bg-slate-50/50">
                         <div>
                             <span class="text-[10px] text-slate-400 font-medium block">Cash Spesial</span>
@@ -939,7 +886,14 @@
             });
         }
 
-        // Filtering Cars Data Logic
+        // Tautan pengalihan utama ke WhatsApp
+        function redirectToWhatsApp(messageText) {
+            const encodedMsg = encodeURIComponent(messageText);
+            const waUrl = `https://wa.me/${targetWhatsAppNumber}?text=${encodedMsg}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // Filter pencarian mobil
         function filterCars() {
             const searchVal = document.getElementById('search-input').value.toLowerCase();
             const brandVal = document.getElementById('brand-filter').value;
@@ -947,18 +901,13 @@
             const transVal = document.getElementById('transmission-filter').value;
 
             const filtered = carsData.filter(car => {
-                // Keyword match (Name, Brand, Year)
                 const matchesKeyword = car.name.toLowerCase().includes(searchVal) || 
                                        car.brand.toLowerCase().includes(searchVal) ||
                                        car.year.toString().includes(searchVal);
                 
-                // Brand match
                 const matchesBrand = (brandVal === "all") || (car.brand === brandVal);
-                
-                // Transmission match
                 const matchesTransmission = (transVal === "all") || (car.transmission === transVal);
 
-                // Price category match
                 let matchesPrice = false;
                 if (priceVal === "all") {
                     matchesPrice = true;
@@ -976,7 +925,6 @@
             renderCarsList(filtered);
         }
 
-        // Reset all filter fields
         function resetFilters() {
             document.getElementById('search-input').value = '';
             document.getElementById('brand-filter').value = 'all';
@@ -985,7 +933,7 @@
             filterCars();
         }
 
-        // Open Detail Modal
+        // Modal Handler
         function openDetailModal(id) {
             const car = carsData.find(c => c.id === id);
             if (!car) return;
@@ -1005,119 +953,58 @@
             document.getElementById('modal-car-fuel').innerText = car.fuel;
             document.getElementById('modal-car-color').innerText = car.color;
 
-            // Show Modal with simple class toggle
             const modal = document.getElementById('car-detail-modal');
             modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden'; // prevent background scrolling
+            document.body.style.overflow = 'hidden';
         }
 
-        // Close Detail Modal
         function closeDetailModal() {
             const modal = document.getElementById('car-detail-modal');
             modal.classList.add('hidden');
-            document.body.style.overflow = ''; // allow scrolling again
+            document.body.style.overflow = '';
             activeSelectedCar = null;
         }
 
-        // Toggle Mobile Navigation Menu Drawer
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
             menu.classList.toggle('hidden');
         }
 
-        // Toggle configuration modal
-        function toggleConfigModal() {
-            const modal = document.getElementById('config-modal');
-            modal.classList.toggle('hidden');
-        }
-
-        // Update input element values to represent correct global state variable
-        function updateWAInputDisplays() {
-            // Update WA setting inputs
-            document.getElementById('config-wa-input').value = targetWhatsAppNumber;
-            document.getElementById('quick-wa-input').value = targetWhatsAppNumber;
-            
-            // Format for neat visual block display
-            document.getElementById('contact-wa-display').innerText = `WA: +${targetWhatsAppNumber.substring(0,2)} ${targetWhatsAppNumber.substring(2,5)}-${targetWhatsAppNumber.substring(5,9)}-${targetWhatsAppNumber.substring(9)}`;
-        }
-
-        // Save WhatsApp setting from Config Modal
-        function saveWAConfiguration() {
-            const rawVal = document.getElementById('config-wa-input').value.trim();
-            saveWASteps(rawVal);
-            toggleConfigModal();
-        }
-
-        // Save WhatsApp setting from Quick Footer form
-        function saveQuickWA() {
-            const rawVal = document.getElementById('quick-wa-input').value.trim();
-            saveWASteps(rawVal);
-        }
-
-        // Core save logic
-        function saveWASteps(inputNumber) {
-            // Clean number from non-digits
-            let sanitizedNum = inputNumber.replace(/\D/g, '');
-            
-            if (sanitizedNum.startsWith('0')) {
-                sanitizedNum = '62' + sanitizedNum.substring(1);
-            }
-
-            if (sanitizedNum.length < 10) {
-                showToastMessage("Format nomor WhatsApp kurang valid! Pastikan mengandung min. 10 angka.", "bg-red-600");
-                return;
-            }
-
-            targetWhatsAppNumber = sanitizedNum;
-            localStorage.setItem('auto_prima_wa_num', sanitizedNum);
-            updateWAInputDisplays();
-            
-            showToastMessage("Nomor WhatsApp tujuan berhasil disimpan & diselaraskan ke seluruh web!", "bg-emerald-600");
-        }
-
-        // Custom interactive WA Trigger handlers
+        // Toggle Widget Chat Bubble
         function toggleWAChatBubble() {
             const bubble = document.getElementById('wa-chat-bubble');
             bubble.classList.toggle('scale-0');
             bubble.classList.toggle('scale-100');
         }
 
-        // Send direct message typed inside floating widget
+        // Kirim teks kustom dari widget popup
         function sendDirectWA() {
             const msgInput = document.getElementById('wa-direct-msg');
             const msgText = msgInput.value.trim();
             
-            let message = "Halo CS AutoPrima, saya ingin bertanya tentang unit diler Anda.";
+            let message = "Halo CS Indri, saya berkunjung ke website AutoPrima dan butuh info unit mobil.";
             if (msgText.length > 0) {
                 message = msgText;
             }
 
-            const encodedMsg = encodeURIComponent(message);
-            const waUrl = `https://wa.me/${targetWhatsAppNumber}?text=${encodedMsg}`;
-            
-            // Logically open new tab window redirect
-            window.open(waUrl, '_blank');
+            redirectToWhatsApp(message);
             msgInput.value = '';
         }
 
-        // Instant WA click on car catalogs
+        // Aksi langsung katalog tanya WA
         function instantWAEnquiry(carName) {
-            const message = `Halo AutoPrima, saya tertarik dengan unit *${carName}* yang ready di katalog website. Apakah masih tersedia untuk dijadwalkan test drive?`;
-            const encodedMsg = encodeURIComponent(message);
-            const waUrl = `https://wa.me/${targetWhatsAppNumber}?text=${encodedMsg}`;
-            window.open(waUrl, '_blank');
+            const message = `Halo AutoPrima, saya tertarik dengan unit *${carName}* di website. Apakah unit tersebut masih tersedia untuk saya jadwalkan test-drive?`;
+            redirectToWhatsApp(message);
         }
 
-        // Open WA Enquiry from detailed modal popup
+        // Pesan dari detail modal
         function orderCarViaWA() {
             if (!activeSelectedCar) return;
-            const message = `Halo AutoPrima,\n\nSaya tertarik sekali dengan unit mobil berikut:\n\n*Unit:* ${activeSelectedCar.name}\n*Tahun:* ${activeSelectedCar.year}\n*Warna:* ${activeSelectedCar.color}\n*Harga:* ${activeSelectedCar.priceFormatted}\n\nApakah unit ini masih tersedia di showroom? Mohon info estimasi skema pembiayaan / proses pembeliannya. Terima kasih.`;
-            const encodedMsg = encodeURIComponent(message);
-            const waUrl = `https://wa.me/${targetWhatsAppNumber}?text=${encodedMsg}`;
-            window.open(waUrl, '_blank');
+            const message = `Halo AutoPrima,\n\nSaya tertarik sekali dengan unit mobil berikut:\n\n*Unit:* ${activeSelectedCar.name}\n*Tahun:* ${activeSelectedCar.year}\n*Warna:* ${activeSelectedCar.color}\n*Harga:* ${activeSelectedCar.priceFormatted}\n\nApakah unit ini masih tersedia di showroom? Mohon info estimasi skema cicilan / proses pembeliannya. Terima kasih.`;
+            redirectToWhatsApp(message);
         }
 
-        // Handle Contact Form Submission
+        // Kirim data form kontak ke WhatsApp
         function handleFormSubmit(event) {
             event.preventDefault();
 
@@ -1127,40 +1014,13 @@
             const detailMsg = document.getElementById('form-message').value.trim();
 
             const waText = `Halo CS AutoPrima,\n\nSaya telah mengisi formulir pertanyaan di website dengan rincian berikut:\n\n*Nama:* ${name}\n*Nomor WA:* ${phone}\n*Kebutuhan:* ${car}\n*Pesan Detail:* ${detailMsg}\n\nMohon segera direspon, terima kasih!`;
-            const encodedMsg = encodeURIComponent(waText);
-            const waUrl = `https://wa.me/${targetWhatsAppNumber}?text=${encodedMsg}`;
             
-            // Clean inputs
+            // Bersihkan form
             document.getElementById('form-name').value = '';
             document.getElementById('form-phone').value = '';
             document.getElementById('form-message').value = '';
             
-            window.open(waUrl, '_blank');
-        }
-
-        // Custom Non-Alert Toast feedback notifications
-        function showToastMessage(text, bgClass = "bg-primary-600") {
-            // Remove existing toasts if any
-            const existing = document.getElementById('custom-toast');
-            if (existing) existing.remove();
-
-            const toast = document.createElement('div');
-            toast.id = "custom-toast";
-            toast.className = `fixed bottom-24 right-6 z-50 ${bgClass} text-white px-5 py-3 rounded-xl shadow-2xl text-xs font-bold transition-all duration-300 transform translate-y-10 opacity-0 flex items-center gap-2 max-w-sm`;
-            toast.innerHTML = `<i class="fa-solid fa-circle-info text-base"></i> <span>${text}</span>`;
-            
-            document.body.appendChild(toast);
-
-            // Animate In
-            setTimeout(() => {
-                toast.classList.remove('translate-y-10', 'opacity-0');
-            }, 100);
-
-            // Animate Out
-            setTimeout(() => {
-                toast.classList.add('translate-y-10', 'opacity-0');
-                setTimeout(() => toast.remove(), 300);
-            }, 4000);
+            redirectToWhatsApp(waText);
         }
     </script>
 </body>
