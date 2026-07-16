@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPrima - Jual Beli Mobil Bekas Berkualitas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        success: '#25D366' // WhatsApp Color
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <div class="bg-primary-600 text-white p-2.5 rounded-xl shadow-md shadow-primary-600/30">
+                        <i class="fa-solid fa-car-side text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900">Auto<span class="text-primary-600">Prima</span></span>
+                        <p class="text-[10px] text-slate-400 -mt-1 font-semibold tracking-wider uppercase">Mobil Bekas Berkualitas</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#beranda" class="text-sm font-semibold text-slate-600 hover:text-primary-600 transition-colors">Beranda</a>
+                    <a href="#katalog" class="text-sm font-semibold text-slate-600 hover:text-primary-600 transition-colors">Katalog Mobil</a>
+                    <a href="#keunggulan" class="text-sm font-semibold text-slate-600 hover:text-primary-600 transition-colors">Keunggulan</a>
+                    <a href="#testimoni" class="text-sm font-semibold text-slate-600 hover:text-primary-600 transition-colors">Testimoni</a>
+                    <a href="#kontak" class="text-sm font-semibold text-slate-600 hover:text-primary-600 transition-colors">Kontak</a>
+                </div>
+
+                <!-- CTA & WA Quick Config Button -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="toggleConfigModal()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2 px-3 rounded-lg transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-gear"></i> Set No. WA
+                    </button>
+                    <a href="#katalog" class="bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold py-2.5 px-5 rounded-xl transition-all shadow-md shadow-primary-600/20 hover:shadow-primary-600/35 hover:-translate-y-0.5">
+                        Cari Mobil <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button onclick="toggleConfigModal()" class="p-2 bg-slate-100 rounded-lg text-slate-600 hover:bg-slate-200">
+                        <i class="fa-solid fa-gear text-sm"></i>
+                    </button>
+                    <button onclick="toggleMobileMenu()" id="menu-btn" class="p-2 text-slate-600 hover:text-primary-600 hover:bg-slate-50 rounded-lg transition-colors">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu panel -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-4 space-y-3 shadow-inner">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-600 hover:bg-slate-50 hover:text-primary-600">Beranda</a>
+            <a href="#katalog" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-600 hover:bg-slate-50 hover:text-primary-600">Katalog Mobil</a>
+            <a href="#keunggulan" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-600 hover:bg-slate-50 hover:text-primary-600">Keunggulan</a>
+            <a href="#testimoni" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-600 hover:bg-slate-50 hover:text-primary-600">Testimoni</a>
+            <a href="#kontak" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-600 hover:bg-slate-50 hover:text-primary-600">Kontak</a>
+            <div class="pt-2">
+                <a href="#katalog" onclick="toggleMobileMenu()" class="block text-center bg-primary-600 text-white font-bold py-2.5 rounded-lg">Cari Mobil Sekarang</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="relative bg-gradient-to-br from-slate-900 via-slate-800 to-primary-950 text-white overflow-hidden py-20 lg:py-32">
+        <!-- Geometric Accent SVGs -->
+        <div class="absolute inset-0 opacity-10 mix-blend-overlay">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <defs>
+                    <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+                        <path d="M 8 0 L 0 0 0 8" fill="none" stroke="white" stroke-width="0.5"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+        
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-primary-600/30 rounded-full filter blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-slate-500/20 rounded-full filter blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Text Column -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 py-1.5 px-3 rounded-full text-xs font-semibold tracking-wide text-primary-300">
+                        <i class="fa-solid fa-certificate"></i> Dealer Terpercaya Sejak 2018
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Temukan Mobil Impian Anda dengan <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-sky-300">Kondisi Terbaik</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-300 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        Semua mobil telah melewati pemeriksaan ketat 150+ titik uji klinis. Dapatkan garansi mesin, surat lengkap terjamin, dan proses negosiasi transparan.
+                    </p>
+                    
+                    <!-- Feature Quick badges -->
+                    <div class="grid grid-cols-3 gap-3 pt-4 max-w-md mx-auto lg:mx-0">
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center">
+                            <i class="fa-solid fa-shield-halved text-primary-400 text-lg mb-1"></i>
+                            <p class="text-xs font-bold block">Garansi Mesin</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center">
+                            <i class="fa-solid fa-file-invoice text-primary-400 text-lg mb-1"></i>
+                            <p class="text-xs font-bold block">Dokumen 100% Asli</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center">
+                            <i class="fa-solid fa-handshake text-primary-400 text-lg mb-1"></i>
+                            <p class="text-xs font-bold block">Nego Sampai Jadi</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#katalog" class="bg-primary-600 hover:bg-primary-500 text-white font-bold py-4 px-8 rounded-xl text-center shadow-lg shadow-primary-500/30 hover:shadow-primary-500/50 hover:-translate-y-0.5 transition-all">
+                            Lihat Katalog Ready
+                        </a>
+                        <a href="#kontak" class="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold py-4 px-8 rounded-xl text-center backdrop-blur-sm transition-all hover:border-white/40">
+                            Konsultasi Gratis <i class="fa-brands fa-whatsapp ml-1.5 text-success"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Visual Column -->
+                <div class="lg:col-span-5 relative mt-8 lg:mt-0">
+                    <div class="relative bg-gradient-to-tr from-slate-800 to-slate-700/50 p-4 sm:p-6 rounded-3xl border border-white/10 shadow-2xl overflow-hidden group">
+                        <!-- Shiny background overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"></div>
+                        
+                        <!-- Hero Car Image -->
+                        <img id="hero-car-img" src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=600&q=80" alt="Mobil Bekas Premium" class="w-full h-auto object-cover rounded-2xl shadow-lg transform transition duration-500 hover:scale-105" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=Premium+Car'">
+                        
+                        <!-- Tag Box Overlay -->
+                        <div class="absolute bottom-8 left-8 right-8 bg-slate-900/90 backdrop-blur-md p-4 rounded-xl border border-white/10 flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-sm">BMW 3 Series M Sport</h4>
+                                <p class="text-xs text-primary-400 font-semibold mt-0.5"><i class="fa-solid fa-tag"></i> Rp 545.000.000</p>
+                            </div>
+                            <span class="bg-success text-white text-xs font-bold py-1.5 px-3 rounded-lg flex items-center gap-1">
+                                <i class="fa-solid fa-circle text-[8px] animate-pulse"></i> Best Deal
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ADVANTAGES / KEUNGGULAN -->
+    <section id="keunggulan" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-wider text-primary-600 bg-primary-50 px-3 py-1.5 rounded-full">Keuntungan Anda</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 leading-tight">Mengapa Harus Membeli Mobil di AutoPrima?</h2>
+                <p class="text-base text-slate-500 mt-4">Kami mengutamakan keamanan transaksi, keandalan kualitas unit, dan kebahagiaan setiap konsumen kami.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Point 1 -->
+                <div class="bg-slate-50 hover:bg-white rounded-2xl p-8 border border-slate-100 transition-all duration-300 hover:shadow-xl hover:shadow-slate-100 group">
+                    <div class="bg-primary-50 text-primary-600 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary-600 group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-clipboard-check text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Lolos Inspeksi Ketat</h3>
+                    <p class="text-slate-500 leading-relaxed text-sm">Semua unit kami telah melalui pengecekan mekanik ahli mencakup mesin, transmisi, kelistrikan, sasis bebas banjir, dan bebas tabrakan berat.</p>
+                </div>
+
+                <!-- Point 2 -->
+                <div class="bg-slate-50 hover:bg-white rounded-2xl p-8 border border-slate-100 transition-all duration-300 hover:shadow-xl hover:shadow-slate-100 group">
+                    <div class="bg-primary-50 text-primary-600 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary-600 group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-file-shield text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Keaslian Surat Terjamin</h3>
+                    <p class="text-slate-500 leading-relaxed text-sm">Dokumen lengkap (STNK, BPKB, Faktur, dll) divalidasi keaslian dan legalitasnya di Samsat setempat sebelum dipasarkan.</p>
+                </div>
+
+                <!-- Point 3 -->
+                <div class="bg-slate-50 hover:bg-white rounded-2xl p-8 border border-slate-100 transition-all duration-300 hover:shadow-xl hover:shadow-slate-100 group">
+                    <div class="bg-primary-50 text-primary-600 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary-600 group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-hand-holding-dollar text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Harga & Kredit Fleksibel</h3>
+                    <p class="text-slate-500 leading-relaxed text-sm">Bekerjasama dengan berbagai leasing terkemuka dengan bunga ringan, DP bersahabat, serta cicilan fleksibel sesuai kemampuan finansial Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE CAR CATALOG SECTION -->
+    <section id="katalog" class="py-20 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary-600 bg-primary-50 px-3 py-1.5 rounded-full">Katalog Kami</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Mobil Siap Pakai Hari Ini</h2>
+                    <p class="text-slate-500 mt-2 text-sm sm:text-base">Gunakan filter untuk mencocokkan kriteria dan bujet belanja Anda.</p>
+                </div>
+                
+                <!-- Quick Stats Badge -->
+                <div class="bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm self-start md:self-auto flex items-center gap-2">
+                    <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="car-count" class="text-xs font-bold text-slate-700">6 Mobil Tersedia</span>
+                </div>
+            </div>
+
+            <!-- Interactive Filters Panel -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm mb-8 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    
+                    <!-- Search Input -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Kata Kunci</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <input type="text" id="search-input" oninput="filterCars()" placeholder="Cari Ertiga, Civic, BMW..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent text-sm transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Brand Select -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Merek Mobil</label>
+                        <select id="brand-filter" onchange="filterCars()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-600 text-sm transition-all bg-white">
+                            <option value="all">Semua Merek</option>
+                            <option value="Honda">Honda</option>
+                            <option value="Toyota">Toyota</option>
+                            <option value="Mitsubishi">Mitsubishi</option>
+                            <option value="Suzuki">Suzuki</option>
+                            <option value="BMW">BMW</option>
+                        </select>
+                    </div>
+
+                    <!-- Price Filter Select -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Kisaran Harga</label>
+                        <select id="price-filter" onchange="filterCars()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-600 text-sm transition-all bg-white">
+                            <option value="all">Semua Harga</option>
+                            <option value="under-150">Di Bawah 150 Juta</option>
+                            <option value="150-300">150 Juta - 300 Juta</option>
+                            <option value="above-300">Di Atas 300 Juta</option>
+                        </select>
+                    </div>
+
+                    <!-- Transmission Select -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Transmisi</label>
+                        <select id="transmission-filter" onchange="filterCars()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-600 text-sm transition-all bg-white">
+                            <option value="all">Semua Transmisi</option>
+                            <option value="Automatic">Automatic (A/T)</option>
+                            <option value="Manual">Manual (M/T)</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CAR CARDS CONTAINER (RENDERED VIA JAVASCRIPT) -->
+            <div id="cars-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Javascript will load the cars cards here dynamically -->
+            </div>
+
+            <!-- No Car Found State -->
+            <div id="no-car-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+                <div class="text-slate-400 text-5xl mb-4">
+                    <i class="fa-solid fa-car-tunnel"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Mobil Tidak Ditemukan</h3>
+                <p class="text-sm text-slate-500 mt-1 max-w-sm mx-auto">Silakan ubah filter pencarian Anda atau hubungi admin untuk menanyakan ketersediaan mobil impian Anda secara langsung.</p>
+                <button onclick="resetFilters()" class="mt-4 bg-primary-600 text-white font-semibold text-xs py-2 px-4 rounded-lg hover:bg-primary-700 transition-colors">Reset Filter</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimoni" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-wider text-primary-600 bg-primary-50 px-3 py-1.5 rounded-full">Testimoni Pelanggan</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Kata Mereka yang Puas</h2>
+                <p class="text-base text-slate-500 mt-4">Kepuasan pembeli adalah prioritas utama kami. Berikut adalah pengalaman tulus dari pelanggan setia kami.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Card Testimoni 1 -->
+                <div class="bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm gap-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 italic text-sm sm:text-base leading-relaxed">
+                            "Membeli Honda Civic di AutoPrima luar biasa lancar! Kondisi mobil beneran mulus sesuai deskripsi, surat-surat valid langsung dibantu balik nama oleh tim marketing. Sangat direkomendasikan!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 mt-6 pt-6 border-t border-slate-200">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80" alt="Avatar" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Amanda Permata</h4>
+                            <p class="text-[11px] text-slate-400 font-medium">Pembeli Honda Civic Hatchback</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Testimoni 2 -->
+                <div class="bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm gap-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 italic text-sm sm:text-base leading-relaxed">
+                            "Pertama kali beli mobil bekas untuk keluarga sempat khawatir. Tapi di AutoPrima dikasih hasil cek inspeksi detail, boleh tes drive sepuasnya, dan dibantu dapet cicilan bulanan ringan."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 mt-6 pt-6 border-t border-slate-200">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80" alt="Avatar" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Bambang Susilo</h4>
+                            <p class="text-[11px] text-slate-400 font-medium">Pembeli Suzuki Ertiga GL</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Testimoni 3 -->
+                <div class="bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm gap-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 italic text-sm sm:text-base leading-relaxed">
+                            "Proses negosiasi transparan, tidak ada harga yang disembunyikan. Layanan purna jualnya juga bagus, dapat bonus kuras oli gratis. Sukses selalu buat AutoPrima!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 mt-6 pt-6 border-t border-slate-200">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&h=150&q=80" alt="Avatar" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Rian Pratama</h4>
+                            <p class="text-[11px] text-slate-400 font-medium">Pembeli Mitsubishi Pajero Sport</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="kontak" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute -top-32 -left-32 w-80 h-80 bg-primary-600/20 rounded-full filter blur-3xl"></div>
+        <div class="absolute -bottom-32 -right-32 w-80 h-80 bg-slate-500/10 rounded-full filter blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Info Panel -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary-400 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full inline-block">Kontak Kami</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Butuh Konsultasi Atau Ingin Menjual Mobil?</h2>
+                    <p class="text-slate-300 font-light leading-relaxed text-sm sm:text-base">
+                        Tim kami selalu siap membantu menjawab semua pertanyaan Anda terkait spesifikasi mobil, simulasi cicilan kredit, ataupun estimasi harga taksiran jika Anda ingin melakukan tukar tambah.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-white/10 p-3 rounded-xl border border-white/10 text-primary-400">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-200">Lokasi Showroom</h4>
+                                <p class="text-xs text-slate-400 mt-1">Jl. Otomotif Raya No. 128, Sukajadi, Jakarta Selatan</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="bg-white/10 p-3 rounded-xl border border-white/10 text-primary-400">
+                                <i class="fa-solid fa-clock text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-200">Jam Operasional</h4>
+                                <p class="text-xs text-slate-400 mt-1">Setiap Hari: 08:30 WIB - 19:00 WIB (Minggu tetap buka)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="bg-white/10 p-3 rounded-xl border border-white/10 text-primary-400">
+                                <i class="fa-solid fa-address-book text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-200">Hubungi Langsung</h4>
+                                <p class="text-xs text-slate-400 mt-1">Surel: info@autoprimamobil.com</p>
+                                <p id="contact-wa-display" class="text-xs text-primary-400 font-semibold mt-1">WA: +62 812-3456-7890</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Custom Contact Form -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white text-slate-800 p-6 sm:p-8 rounded-3xl shadow-xl">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Formulir Pertanyaan</h3>
+                        <p class="text-xs text-slate-500 mb-6">Silakan isi formulir di bawah ini, admin kami akan segera menghubungi Anda kembali.</p>
+                        
+                        <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label>
+                                    <input type="text" id="form-name" required placeholder="Masukkan nama..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-primary-600 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor WhatsApp</label>
+                                    <input type="tel" id="form-phone" required placeholder="Contoh: 081234567..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-primary-600 focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Mobil yang Diminati / Kebutuhan</label>
+                                <select id="form-car" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-primary-600 focus:outline-none bg-white">
+                                    <option value="Tanya Umum">Tanya Umum / Konsultasi Lainnya</option>
+                                    <option value="Mau Jual Mobil">Ingin Menjual Mobil Saya</option>
+                                    <option value="Toyota Fortuner">Toyota Fortuner TRD Sportivo</option>
+                                    <option value="Honda Civic">Honda Civic Hatchback RS</option>
+                                    <option value="Mitsubishi Pajero">Mitsubishi Pajero Sport Dakar</option>
+                                    <option value="Suzuki Ertiga">Suzuki Ertiga GL M/T</option>
+                                    <option value="BMW 3 Series">BMW 3 Series M Sport</option>
+                                    <option value="Honda HR-V">Honda HR-V Prestige</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Pesan Tambahan</label>
+                                <textarea id="form-message" rows="3" required placeholder="Tuliskan detail pertanyaan Anda..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-primary-600 focus:outline-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 px-6 rounded-xl text-sm transition-all shadow-md flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Kirim Pesan via WA CS
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                
+                <!-- Col 1: About Logo -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="bg-primary-600 text-white p-2 rounded-xl">
+                            <i class="fa-solid fa-car-side"></i>
+                        </div>
+                        <span class="text-lg font-extrabold tracking-tight text-white">Auto<span class="text-primary-600">Prima</span></span>
+                    </div>
+                    <p class="text-xs leading-relaxed text-slate-400">
+                        Platform diler mobil bekas terpercaya yang fokus pada kualitas unit prima serta kecepatan kemudahan layanan jual, beli, dan tukar tambah secara syariah dan konvensional.
+                    </p>
+                </div>
+
+                <!-- Col 2: Navigation Links -->
+                <div>
+                    <h4 class="font-bold text-white text-sm tracking-wider uppercase mb-4">Navigasi Cepat</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#beranda" class="hover:text-primary-400 transition-colors">Beranda</a></li>
+                        <li><a href="#katalog" class="hover:text-primary-400 transition-colors">Katalog Ready</a></li>
+                        <li><a href="#keunggulan" class="hover:text-primary-400 transition-colors">Kenapa Kami</a></li>
+                        <li><a href="#testimoni" class="hover:text-primary-400 transition-colors">Ulasan Pelanggan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Syarat Legal -->
+                <div>
+                    <h4 class="font-bold text-white text-sm tracking-wider uppercase mb-4">Kebijakan</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Ketentuan Garansi</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Simulasi Kredit Legal</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Buku Panduan Pembeli</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: WA Setting Quick Box -->
+                <div>
+                    <h4 class="font-bold text-white text-sm tracking-wider uppercase mb-4">Pengaturan Web</h4>
+                    <p class="text-xs mb-3 text-slate-400">Set nomor WA Anda langsung di form ini untuk merutekan seluruh klik tombol WA di web ini ke WA pribadi Anda!</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="quick-wa-input" placeholder="6281234567890" class="bg-slate-900 border border-slate-800 text-white rounded-lg text-xs px-3 py-2 w-full focus:outline-none focus:border-primary-500">
+                        <button onclick="saveQuickWA()" class="bg-primary-600 text-white hover:bg-primary-700 px-3 py-2 rounded-lg text-xs font-bold transition-all">Simpan</button>
+                    </div>
+                    <span class="text-[10px] text-slate-500 mt-1 block">*Gunakan kode negara (62) di depan, tanpa "+" atau spasi.</span>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-slate-500">&copy; 2026 AutoPrima. Hak Cipta Dilindungi. Dibuat Untuk Platform Jual Beli Terpercaya.</p>
+                
+                <!-- Social media -->
+                <div class="flex gap-4">
+                    <a href="#" class="text-slate-500 hover:text-white transition-colors text-lg"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="text-slate-500 hover:text-white transition-colors text-lg"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="text-slate-500 hover:text-white transition-colors text-lg"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" class="text-slate-500 hover:text-white transition-colors text-lg"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE CAR DETAIL MODAL -->
+    <div id="car-detail-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <!-- Background overlay -->
+            <div onclick="closeDetailModal()" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm transition-opacity" aria-hidden="true"></div>
+
+            <!-- Trick the browser into centering the modal contents -->
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <!-- Modal Content box -->
+            <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full">
+                <!-- Close Button -->
+                <button onclick="closeDetailModal()" class="absolute top-4 right-4 z-10 bg-slate-100 hover:bg-slate-200 text-slate-700 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <!-- Modal Banner Image -->
+                <div class="relative h-64 sm:h-80 bg-slate-100">
+                    <img id="modal-car-image" src="" alt="Car Detail Image" class="w-full h-full object-cover">
+                    <span id="modal-car-badge" class="absolute top-4 left-4 bg-primary-600 text-white text-xs font-bold py-1 px-2.5 rounded-lg">Mobil Terpilih</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Title & price -->
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-start gap-2 border-b border-slate-100 pb-4">
+                        <div>
+                            <h3 id="modal-car-name" class="text-2xl font-extrabold text-slate-900">Nama Mobil</h3>
+                            <p id="modal-car-year" class="text-sm text-slate-500 mt-0.5">Tahun Rilis</p>
+                        </div>
+                        <div class="text-left sm:text-right">
+                            <span class="text-xs text-slate-400 font-semibold block uppercase">Harga Spesial</span>
+                            <span id="modal-car-price" class="text-xl sm:text-2xl font-black text-primary-600">Rp 0,-</span>
+                        </div>
+                    </div>
+
+                    <!-- Specs Badges Grid -->
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-600 uppercase tracking-wider mb-3">Informasi Spesifikasi Teknis</h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center gap-3">
+                                <i class="fa-solid fa-gauge-high text-primary-600 text-lg"></i>
+                                <div>
+                                    <span class="text-[10px] text-slate-400 block font-medium">Odometer</span>
+                                    <span id="modal-car-mileage" class="text-xs font-bold text-slate-800">12,000 Km</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center gap-3">
+                                <i class="fa-solid fa-gears text-primary-600 text-lg"></i>
+                                <div>
+                                    <span class="text-[10px] text-slate-400 block font-medium">Transmisi</span>
+                                    <span id="modal-car-transmission" class="text-xs font-bold text-slate-800">Automatic</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center gap-3">
+                                <i class="fa-solid fa-gas-pump text-primary-600 text-lg"></i>
+                                <div>
+                                    <span class="text-[10px] text-slate-400 block font-medium">Bahan Bakar</span>
+                                    <span id="modal-car-fuel" class="text-xs font-bold text-slate-800">Bensin</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center gap-3">
+                                <i class="fa-solid fa-palette text-primary-600 text-lg"></i>
+                                <div>
+                                    <span class="text-[10px] text-slate-400 block font-medium">Warna Unit</span>
+                                    <span id="modal-car-color" class="text-xs font-bold text-slate-800">Silver</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Description/Inclusions -->
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-bold text-slate-600 uppercase tracking-wider">Garansi & Kelengkapan AutoPrima</h4>
+                        <ul class="text-xs text-slate-600 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Garansi Mesin & Transmisi 1 Tahun</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Buku Service & Kunci Serep Lengkap</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Bebas Bekas Kecelakaan Berat</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Bebas Terendam Banjir</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Pajak Kendaraan On/Aktif</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Ban Serep & Toolkit Lengkap</li>
+                        </ul>
+                    </div>
+
+                    <!-- Action CTA Buttons -->
+                    <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-3">
+                        <button onclick="closeDetailModal()" class="w-full sm:w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-4 rounded-xl text-sm transition-colors text-center">
+                            Tutup Detail
+                        </button>
+                        <button id="modal-wa-btn" onclick="orderCarViaWA()" class="w-full sm:w-2/3 bg-success hover:bg-emerald-600 text-white font-extrabold py-3 px-4 rounded-xl text-sm transition-all shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Pesan Mobil / Tanya via WA
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GENERAL CONFIGURATION MODAL -->
+    <div id="config-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <!-- Background overlay -->
+            <div onclick="toggleConfigModal()" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm transition-opacity" aria-hidden="true"></div>
+
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <!-- Modal Content box -->
+            <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-md sm:w-full">
+                <!-- Close Button -->
+                <button onclick="toggleConfigModal()" class="absolute top-4 right-4 z-10 bg-slate-100 hover:bg-slate-200 text-slate-700 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <div class="p-6 space-y-4">
+                    <div class="text-center">
+                        <div class="bg-primary-50 text-primary-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-gear text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Atur Kontak WhatsApp Anda</h3>
+                        <p class="text-xs text-slate-500 mt-1">Ubah nomor WhatsApp tujuan di bawah ini agar semua tombol di website terarah ke chat akun WhatsApp milik Anda pribadi.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Nomor WhatsApp Admin</label>
+                        <div class="relative">
+                            <i class="fa-brands fa-whatsapp absolute left-3.5 top-1/2 -translate-y-1/2 text-success text-lg"></i>
+                            <input type="text" id="config-wa-input" placeholder="6281234567890" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-600 text-sm transition-all">
+                        </div>
+                        <span class="text-[10px] text-slate-400 mt-1.5 block leading-relaxed">Format angka harus dimulai dengan kode negara tanpa simbol "+" atau angka "0" di depan. <br><strong>Contoh: 6281234567890</strong> (untuk 081234567890).</span>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex gap-3">
+                        <button onclick="toggleConfigModal()" class="w-1/2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-xs transition-colors">Tutup</button>
+                        <button onclick="saveWAConfiguration()" class="w-1/2 bg-primary-600 hover:bg-primary-700 text-white font-bold py-2.5 rounded-xl text-xs transition-all shadow-md">Simpan Perubahan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING INTERACTIVE WHATSAPP WIDGET -->
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3 pointer-events-none">
+        
+        <!-- Live Chat Bubble Pop (Initially Visible on delay) -->
+        <div id="wa-chat-bubble" class="hidden sm:flex bg-white text-slate-800 p-4 rounded-2xl shadow-xl border border-slate-100 max-w-xs flex-col pointer-events-auto transform scale-0 transition-all duration-300 origin-bottom-right">
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-2.5 mb-2.5">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&h=100&q=80" alt="CS AutoPrima" class="w-8 h-8 rounded-full object-cover">
+                    <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-success rounded-full border-2 border-white"></span>
+                </div>
+                <div>
+                    <h5 class="text-xs font-bold text-slate-900">CS Indri (AutoPrima)</h5>
+                    <span class="text-[9px] text-success font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-circle text-[6px] animate-pulse"></i> Online & Siap Bantu
+                    </span>
+                </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed mb-3">Halo! Ingin cari mobil jenis apa? Silakan ketik langsung disini untuk berkonsultasi via WA!</p>
+            
+            <!-- Tiny input directly inside widget -->
+            <div class="space-y-1.5">
+                <input type="text" id="wa-direct-msg" placeholder="Butuh info mobil apa?" class="w-full bg-slate-50 border border-slate-200 rounded-lg text-xs px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-success focus:border-transparent text-slate-800">
+                <button onclick="sendDirectWA()" class="w-full bg-success hover:bg-emerald-600 text-white font-bold text-[11px] py-1.5 rounded-lg transition-colors flex items-center justify-center gap-1 shadow-sm">
+                    <i class="fa-brands fa-whatsapp"></i> Chat Sekarang
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating Green Pulsing Button -->
+        <button onclick="toggleWAChatBubble()" class="pointer-events-auto bg-success text-white hover:bg-emerald-600 w-16 h-16 rounded-full flex items-center justify-center shadow-xl hover:shadow-success/30 hover:scale-110 transition-all relative group animate-bounce">
+            <!-- Custom Pulse rings -->
+            <span class="absolute inset-0 rounded-full bg-success/30 animate-ping -z-10"></span>
+            
+            <i class="fa-brands fa-whatsapp text-3xl"></i>
+            <!-- Unread Badge -->
+            <span class="absolute -top-1 -right-1 bg-red-500 text-white font-extrabold text-[9px] h-5 w-5 rounded-full flex items-center justify-center border-2 border-white">1</span>
+        </button>
+    </div>
+
+    <!-- JAVASCRIPT SECTION -->
+    <script>
+        // Default WhatsApp Number (Indonesia format: 62...)
+        let targetWhatsAppNumber = "6281234567890";
+        
+        // Static Car Database
+        const carsData = [
+            {
+                id: 1,
+                name: "Toyota Fortuner TRD Sportivo",
+                brand: "Toyota",
+                price: 435000000,
+                priceFormatted: "Rp 435.000.000",
+                year: 2020,
+                mileage: "42,000 Km",
+                transmission: "Automatic",
+                fuel: "Diesel",
+                color: "Hitam Metalik",
+                category: "above-300",
+                image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 2,
+                name: "Honda Civic Hatchback RS",
+                brand: "Honda",
+                price: 398000000,
+                priceFormatted: "Rp 398.000.000",
+                year: 2019,
+                mileage: "35,000 Km",
+                transmission: "Automatic",
+                fuel: "Bensin (Turbo)",
+                color: "Merah Menyala",
+                category: "above-300",
+                image: "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 3,
+                name: "Suzuki Ertiga GL M/T",
+                brand: "Suzuki",
+                price: 145000000,
+                priceFormatted: "Rp 145.000.000",
+                year: 2017,
+                mileage: "68,000 Km",
+                transmission: "Manual",
+                fuel: "Bensin",
+                color: "Silver Metallic",
+                category: "under-150",
+                image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 4,
+                name: "Mitsubishi Pajero Sport Dakar",
+                brand: "Mitsubishi",
+                price: 478000000,
+                priceFormatted: "Rp 478.000.000",
+                year: 2021,
+                mileage: "28,000 Km",
+                transmission: "Automatic",
+                fuel: "Diesel",
+                color: "Putih Mutiara",
+                category: "above-300",
+                image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 5,
+                name: "Honda HR-V 1.8 Prestige",
+                brand: "Honda",
+                price: 275000000,
+                priceFormatted: "Rp 275.000.000",
+                year: 2018,
+                mileage: "52,000 Km",
+                transmission: "Automatic",
+                fuel: "Bensin",
+                color: "Putih",
+                category: "150-300",
+                image: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 6,
+                name: "BMW 320i M Sport LCI",
+                brand: "BMW",
+                price: 545000000,
+                priceFormatted: "Rp 545.000.000",
+                year: 2018,
+                mileage: "46,000 Km",
+                transmission: "Automatic",
+                fuel: "Bensin",
+                color: "Abu-Abu Metalik",
+                category: "above-300",
+                image: "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=500&q=80"
+            }
+        ];
+
+        // Currently selected car object for detail modal
+        let activeSelectedCar = null;
+
+        // Initialize App on Window Load
+        window.onload = function() {
+            // Load WA number from local storage if existing
+            const savedWA = localStorage.getItem('auto_prima_wa_num');
+            if (savedWA) {
+                targetWhatsAppNumber = savedWA;
+            }
+            
+            // Sync values in inputs
+            updateWAInputDisplays();
+            
+            // Render Initial Cars grid
+            renderCarsList(carsData);
+
+            // Open chat bubble with nice animation delay
+            setTimeout(() => {
+                const bubble = document.getElementById('wa-chat-bubble');
+                if (bubble) {
+                    bubble.classList.remove('scale-0');
+                    bubble.classList.add('scale-100');
+                }
+            }, 3000);
+        };
+
+        // Render cars in grid DOM
+        function renderCarsList(cars) {
+            const grid = document.getElementById('cars-grid');
+            const noCarState = document.getElementById('no-car-state');
+            const countBadge = document.getElementById('car-count');
+            
+            grid.innerHTML = '';
+            countBadge.innerText = `${cars.length} Mobil Tersedia`;
+
+            if (cars.length === 0) {
+                grid.classList.add('hidden');
+                noCarState.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            noCarState.classList.add('hidden');
+
+            cars.forEach(car => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl overflow-hidden border border-slate-200 transition-all duration-300 hover:shadow-xl hover:shadow-slate-200/60 group relative flex flex-col justify-between";
+                
+                card.innerHTML = `
+                    <div>
+                        <!-- Car Thumbnail -->
+                        <div class="relative overflow-hidden h-48 sm:h-52 bg-slate-100">
+                            <img src="${car.image}" alt="${car.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/400x300/1e293b/ffffff?text=${encodeURIComponent(car.name)}'">
+                            <span class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-md text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg">
+                                Ready Stock
+                            </span>
+                            <span class="absolute top-3 right-3 bg-white text-slate-800 text-[10px] font-bold px-2 py-1 rounded-lg shadow">
+                                ${car.year}
+                            </span>
+                        </div>
+
+                        <!-- Car Specs Context -->
+                        <div class="p-5">
+                            <span class="text-[10px] text-primary-600 font-extrabold uppercase tracking-widest">${car.brand}</span>
+                            <h3 class="font-extrabold text-slate-900 text-lg group-hover:text-primary-600 transition-colors mt-0.5 line-clamp-1">${car.name}</h3>
+                            
+                            <!-- Spec Mini Grid -->
+                            <div class="grid grid-cols-2 gap-x-2 gap-y-3 mt-4 pt-4 border-t border-slate-100 text-slate-500">
+                                <div class="flex items-center gap-2 text-xs">
+                                    <i class="fa-solid fa-gauge-high text-primary-600 w-4"></i>
+                                    <span>${car.mileage}</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-xs">
+                                    <i class="fa-solid fa-gears text-primary-600 w-4"></i>
+                                    <span>${car.transmission}</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-xs">
+                                    <i class="fa-solid fa-gas-pump text-primary-600 w-4"></i>
+                                    <span>${car.fuel}</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-xs">
+                                    <i class="fa-solid fa-calendar-days text-primary-600 w-4"></i>
+                                    <span>Tahun ${car.year}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer: Price & CTA -->
+                    <div class="px-5 pb-5 pt-2 border-t border-slate-50 flex items-center justify-between gap-3 bg-slate-50/50">
+                        <div>
+                            <span class="text-[10px] text-slate-400 font-medium block">Cash Spesial</span>
+                            <span class="text-sm sm:text-base font-extrabold text-primary-600">${car.priceFormatted}</span>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button onclick="openDetailModal(${car.id})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 w-10 h-10 rounded-xl flex items-center justify-center transition-colors shadow-sm" title="Lihat Detail">
+                                <i class="fa-solid fa-eye text-sm"></i>
+                            </button>
+                            <button onclick="instantWAEnquiry('${car.name}')" class="bg-success hover:bg-emerald-600 text-white font-bold py-2 px-3 sm:px-4 rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-sm">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> Tanya WA
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Filtering Cars Data Logic
+        function filterCars() {
+            const searchVal = document.getElementById('search-input').value.toLowerCase();
+            const brandVal = document.getElementById('brand-filter').value;
+            const priceVal = document.getElementById('price-filter').value;
+            const transVal = document.getElementById('transmission-filter').value;
+
+            const filtered = carsData.filter(car => {
+                // Keyword match (Name, Brand, Year)
+                const matchesKeyword = car.name.toLowerCase().includes(searchVal) || 
+                                       car.brand.toLowerCase().includes(searchVal) ||
+                                       car.year.toString().includes(searchVal);
+                
+                // Brand match
+                const matchesBrand = (brandVal === "all") || (car.brand === brandVal);
+                
+                // Transmission match
+                const matchesTransmission = (transVal === "all") || (car.transmission === transVal);
+
+                // Price category match
+                let matchesPrice = false;
+                if (priceVal === "all") {
+                    matchesPrice = true;
+                } else if (priceVal === "under-150") {
+                    matchesPrice = car.price < 150000000;
+                } else if (priceVal === "150-300") {
+                    matchesPrice = car.price >= 150000000 && car.price <= 300000000;
+                } else if (priceVal === "above-300") {
+                    matchesPrice = car.price > 300000000;
+                }
+
+                return matchesKeyword && matchesBrand && matchesPrice && matchesTransmission;
+            });
+
+            renderCarsList(filtered);
+        }
+
+        // Reset all filter fields
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('brand-filter').value = 'all';
+            document.getElementById('price-filter').value = 'all';
+            document.getElementById('transmission-filter').value = 'all';
+            filterCars();
+        }
+
+        // Open Detail Modal
+        function openDetailModal(id) {
+            const car = carsData.find(c => c.id === id);
+            if (!car) return;
+            
+            activeSelectedCar = car;
+
+            document.getElementById('modal-car-image').src = car.image;
+            document.getElementById('modal-car-image').onerror = function() {
+                this.src = `https://placehold.co/600x400/1e293b/ffffff?text=${encodeURIComponent(car.name)}`;
+            };
+            document.getElementById('modal-car-name').innerText = car.name;
+            document.getElementById('modal-car-year').innerText = `Produksi Tahun ${car.year} • Transmisi ${car.transmission}`;
+            document.getElementById('modal-car-price').innerText = car.priceFormatted;
+            
+            document.getElementById('modal-car-mileage').innerText = car.mileage;
+            document.getElementById('modal-car-transmission').innerText = car.transmission;
+            document.getElementById('modal-car-fuel').innerText = car.fuel;
+            document.getElementById('modal-car-color').innerText = car.color;
+
+            // Show Modal with simple class toggle
+            const modal = document.getElementById('car-detail-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // prevent background scrolling
+        }
+
+        // Close Detail Modal
+        function closeDetailModal() {
+            const modal = document.getElementById('car-detail-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = ''; // allow scrolling again
+            activeSelectedCar = null;
+        }
+
+        // Toggle Mobile Navigation Menu Drawer
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Toggle configuration modal
+        function toggleConfigModal() {
+            const modal = document.getElementById('config-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        // Update input element values to represent correct global state variable
+        function updateWAInputDisplays() {
+            // Update WA setting inputs
+            document.getElementById('config-wa-input').value = targetWhatsAppNumber;
+            document.getElementById('quick-wa-input').value = targetWhatsAppNumber;
+            
+            // Format for neat visual block display
+            document.getElementById('contact-wa-display').innerText = `WA: +${targetWhatsAppNumber.substring(0,2)} ${targetWhatsAppNumber.substring(2,5)}-${targetWhatsAppNumber.substring(5,9)}-${targetWhatsAppNumber.substring(9)}`;
+        }
+
+        // Save WhatsApp setting from Config Modal
+        function saveWAConfiguration() {
+            const rawVal = document.getElementById('config-wa-input').value.trim();
+            saveWASteps(rawVal);
+            toggleConfigModal();
+        }
+
+        // Save WhatsApp setting from Quick Footer form
+        function saveQuickWA() {
+            const rawVal = document.getElementById('quick-wa-input').value.trim();
+            saveWASteps(rawVal);
+        }
+
+        // Core save logic
+        function saveWASteps(inputNumber) {
+            // Clean number from non-digits
+            let sanitizedNum = inputNumber.replace(/\D/g, '');
+            
+            if (sanitizedNum.startsWith('0')) {
+                sanitizedNum = '62' + sanitizedNum.substring(1);
+            }
+
+            if (sanitizedNum.length < 10) {
+                showToastMessage("Format nomor WhatsApp kurang valid! Pastikan mengandung min. 10 angka.", "bg-red-600");
+                return;
+            }
+
+            targetWhatsAppNumber = sanitizedNum;
+            localStorage.setItem('auto_prima_wa_num', sanitizedNum);
+            updateWAInputDisplays();
+            
+            showToastMessage("Nomor WhatsApp tujuan berhasil disimpan & diselaraskan ke seluruh web!", "bg-emerald-600");
+        }
+
+        // Custom interactive WA Trigger handlers
+        function toggleWAChatBubble() {
+            const bubble = document.getElementById('wa-chat-bubble');
+            bubble.classList.toggle('scale-0');
+            bubble.classList.toggle('scale-100');
+        }
+
+        // Send direct message typed inside floating widget
+        function sendDirectWA() {
+            const msgInput = document.getElementById('wa-direct-msg');
+            const msgText = msgInput.value.trim();
+            
+            let message = "Halo CS AutoPrima, saya ingin bertanya tentang unit diler Anda.";
+            if (msgText.length > 0) {
+                message = msgText;
+            }
+
+            const encodedMsg = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${targetWhatsAppNumber}?text=${encodedMsg}`;
+            
+            // Logically open new tab window redirect
+            window.open(waUrl, '_blank');
+            msgInput.value = '';
+        }
+
+        // Instant WA click on car catalogs
+        function instantWAEnquiry(carName) {
+            const message = `Halo AutoPrima, saya tertarik dengan unit *${carName}* yang ready di katalog website. Apakah masih tersedia untuk dijadwalkan test drive?`;
+            const encodedMsg = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${targetWhatsAppNumber}?text=${encodedMsg}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // Open WA Enquiry from detailed modal popup
+        function orderCarViaWA() {
+            if (!activeSelectedCar) return;
+            const message = `Halo AutoPrima,\n\nSaya tertarik sekali dengan unit mobil berikut:\n\n*Unit:* ${activeSelectedCar.name}\n*Tahun:* ${activeSelectedCar.year}\n*Warna:* ${activeSelectedCar.color}\n*Harga:* ${activeSelectedCar.priceFormatted}\n\nApakah unit ini masih tersedia di showroom? Mohon info estimasi skema pembiayaan / proses pembeliannya. Terima kasih.`;
+            const encodedMsg = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${targetWhatsAppNumber}?text=${encodedMsg}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // Handle Contact Form Submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('form-name').value.trim();
+            const phone = document.getElementById('form-phone').value.trim();
+            const car = document.getElementById('form-car').value;
+            const detailMsg = document.getElementById('form-message').value.trim();
+
+            const waText = `Halo CS AutoPrima,\n\nSaya telah mengisi formulir pertanyaan di website dengan rincian berikut:\n\n*Nama:* ${name}\n*Nomor WA:* ${phone}\n*Kebutuhan:* ${car}\n*Pesan Detail:* ${detailMsg}\n\nMohon segera direspon, terima kasih!`;
+            const encodedMsg = encodeURIComponent(waText);
+            const waUrl = `https://wa.me/${targetWhatsAppNumber}?text=${encodedMsg}`;
+            
+            // Clean inputs
+            document.getElementById('form-name').value = '';
+            document.getElementById('form-phone').value = '';
+            document.getElementById('form-message').value = '';
+            
+            window.open(waUrl, '_blank');
+        }
+
+        // Custom Non-Alert Toast feedback notifications
+        function showToastMessage(text, bgClass = "bg-primary-600") {
+            // Remove existing toasts if any
+            const existing = document.getElementById('custom-toast');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.id = "custom-toast";
+            toast.className = `fixed bottom-24 right-6 z-50 ${bgClass} text-white px-5 py-3 rounded-xl shadow-2xl text-xs font-bold transition-all duration-300 transform translate-y-10 opacity-0 flex items-center gap-2 max-w-sm`;
+            toast.innerHTML = `<i class="fa-solid fa-circle-info text-base"></i> <span>${text}</span>`;
+            
+            document.body.appendChild(toast);
+
+            // Animate In
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 100);
+
+            // Animate Out
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
