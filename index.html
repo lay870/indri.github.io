@@ -792,15 +792,7 @@
         // Initialize App
         window.onload = function() {
             renderCarsList(carsData);
-
-            // Tampilkan chat bubble secara otomatis dalam waktu 2.5 detik pertama dengan transisi halus
-            setTimeout(() => {
-                const bubble = document.getElementById('wa-chat-bubble');
-                if (bubble && bubble.classList.contains('scale-0')) {
-                    bubble.classList.remove('scale-0', 'opacity-0', 'translate-y-4', 'pointer-events-none');
-                    bubble.classList.add('scale-100', 'opacity-100', 'translate-y-0', 'pointer-events-auto');
-                }
-            }, 2500);
+            // Auto-popup dinonaktifkan agar balon chat tidak langsung terbuka sendiri saat halaman dimuat
         };
 
         // Render cars in grid
